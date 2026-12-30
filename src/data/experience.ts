@@ -1,5 +1,3 @@
-// The shape of one job. Every entry in EXPERIENCE below must match it,
-// and TypeScript will complain if a field is missing or misspelled.
 export interface Experience {
   role: string;
   company: string;
@@ -9,7 +7,6 @@ export interface Experience {
   stack: string[];
 }
 
-// Ordered newest first, which is how it will render on the page.
 export const EXPERIENCE: Experience[] = [
   {
     role: "Senior Full-Stack Developer",

@@ -1,7 +1,4 @@
 ---
-// A round button that switches between light and dark.
-// It lives in the Header. The script at the bottom saves the visitor's choice;
-// the inline script in BaseLayout reads it on every page load.
 ---
 
 <button
@@ -10,7 +7,6 @@
   aria-label="Switch between light and dark theme"
   class="text-ink-soft hover:border-signal hover:text-signal border-line flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border transition-colors"
 >
-  <!-- Sun: hidden in light mode, shown in dark (click it to go light) -->
   <svg
     class="hidden h-4 w-4 dark:block"
     viewBox="0 0 24 24"
@@ -24,7 +20,7 @@
     <circle cx="12" cy="12" r="4"></circle>
     <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
   </svg>
-  <!-- Moon: shown in light mode, hidden in dark (click it to go dark) -->
+
   <svg
     class="h-4 w-4 dark:hidden"
     viewBox="0 0 24 24"
@@ -40,7 +36,6 @@
 </button>
 
 <script>
-  // Astro bundles this and runs it once, even if the component appears twice.
   document.querySelectorAll("[data-theme-toggle]").forEach((button) => {
     button.addEventListener("click", () => {
       const isDark = document.documentElement.classList.toggle("dark");

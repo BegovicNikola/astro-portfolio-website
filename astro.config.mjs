@@ -22,6 +22,8 @@ export default defineConfig({
       cssVariable: "--ff-display",
       weights: [400, 500, 600],
       styles: ["normal"],
+      // latin-ext has letters like ć, which the default "latin" set lacks.
+      subsets: ["latin", "latin-ext"],
       fallbacks: ["Georgia", "serif"],
     },
     {
@@ -30,6 +32,7 @@ export default defineConfig({
       cssVariable: "--ff-body",
       weights: [400, 500, 600],
       styles: ["normal"],
+      subsets: ["latin", "latin-ext"],
       fallbacks: ["sans-serif"],
     },
     {
@@ -38,6 +41,7 @@ export default defineConfig({
       cssVariable: "--ff-mono",
       weights: [400, 700],
       styles: ["normal"],
+      subsets: ["latin", "latin-ext"],
       fallbacks: ["monospace"],
     },
   ],

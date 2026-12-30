@@ -1,0 +1,28 @@
+---
+import { SITE } from "@/site.config";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="border-line border-t">
+  <div class="wrapper text-ink-soft flex flex-col gap-4 py-8 font-mono text-xs sm:flex-row sm:items-center sm:justify-between">
+    <p>
+      © {year} {SITE.name}. Built with Astro.
+    </p>
+    <nav class="flex items-center gap-4" aria-label="Social">
+      {SITE.social.map((link) => (
+        <a
+          href={link.href}
+          rel="me"
+          class="hover:text-signal transition-colors"
+        >
+          {link.label}
+        </a>
+      ))}
+      <!-- `#top` is built into browsers: no element with that id is needed. -->
+      <a href="#top" class="hover:text-signal transition-colors">
+        Top ↑
+      </a>
+    </nav>
+  </div>
+</footer>
