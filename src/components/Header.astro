@@ -1,0 +1,30 @@
+---
+// The bar at the top of every page: name on the left, nav and theme toggle on
+// the right. BaseLayout renders it, so pages don't have to.
+import ThemeToggle from "@/components/ThemeToggle.astro";
+import { NAV_LINKS, SITE } from "@/site.config";
+
+const { pathname } = Astro.url;
+---
+
+<!-- `sticky` keeps the bar on screen while scrolling. The background is slightly
+     see-through and blurred, so content fades out as it passes underneath. -->
+<header class="border-line bg-paper/90 sticky top-0 z-40 border-b backdrop-blur">
+  <div class="wrapper flex items-center justify-between gap-4 py-4">
+    <a href="/" class="font-display text-lg font-medium">
+      {SITE.name}
+    </a>
+    <nav class="flex items-center gap-5">
+      {NAV_LINKS.map((link) => (
+        <a
+          href={link.href}
+          aria-current={pathname.startsWith(link.href) ? "page" : undefined}
+          class="text-ink-soft hover:text-ink aria-[current=page]:text-ink font-mono text-xs tracking-wide uppercase transition-colors"
+        >
+          {link.label}
+        </a>
+      ))}
+      <ThemeToggle />
+    </nav>
+  </div>
+</header>
